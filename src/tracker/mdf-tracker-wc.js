@@ -2,7 +2,7 @@
  * Marques de France WooCommerce Tracker
  *
  * Detects attribution signals on page load (UTM parameters, referrer, landing page),
- * persists them in first-party cookies (30-day TTL, SameSite=Lax), and stamps the
+ * persists them in first-party cookies (60-day TTL, SameSite=Lax), and stamps the
  * WooCommerce session via AJAX so checkout can read them without relying on cookies.
  *
  * Runs on every frontend page load. First-touch attribution: existing cookies / session
@@ -13,7 +13,7 @@
 ( function () {
 	'use strict';
 
-	var COOKIE_TTL_DAYS = 30;
+	var COOKIE_TTL_DAYS = 60;
 	var UTM_PARAMS      = [ 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term' ];
 	var MDF_SOURCE      = 'marques-de-france';
 
